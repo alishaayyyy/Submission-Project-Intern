@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+    <h2>Notes App</h2>
+
+  <input id="note" placeholder="Write a note">
+  <button onclick="saveNote()">Save</button>
+
+  <ul id="list"></ul>
+</body>
+
+<script>
+   if (localStorage.getItem("notes")) {
+      document.getElementById("list").innerHTML = localStorage.getItem("notes");
+    }
+
+    function saveNote() {
+      let noteText = document.getElementById("note").value;
+
+      if (noteText === "") {
+        alert("Please write something!");
+        return;
+      }
+
+      let li = "<li>" + noteText + "</li>";
+      document.getElementById("list").innerHTML += li;
+
+      localStorage.setItem("notes", document.getElementById("list").innerHTML);
+
+      document.getElementById("note").value = "";
+    }
+</script>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!------------------------- HTML-------------------------- -->
+    <h1 id="Counter">0</h1>
+    <button id="Increment">Increment</button>
+    <button id="Reset">Reset</button>
+    <button id="Decrement">Decrement</button>
+  </body>
+
+
+
+ 
+    <!-- ////////////////////////  script JS ////////////////////////////////////////////// -->
+  <script>
+    let DisplayCount = document.getElementById("Counter");
+    let Increment = document.getElementById("Increment");
+    let Reset = document.getElementById("Reset");
+    let Decrement = document.getElementById("Decrement");
+
+    let count = 0;
+
+    /////////////////////////  Increment //////////////////////////////////////////////
+
+    Increment.addEventListener("click", () => {
+      count++;
+      DisplayCount.innerText = count;
+    });
+
+    /////////////////////////////// Decrement ///////////////////////////////////////////
+    Decrement.addEventListener("click", () => {
+      if (count > 0) {
+        count--;
+        DisplayCount.innerText = count;
+      } else {
+        alert("The number is already 0");
+      }
+    });
+
+    
+    /////////////////////////////// Reset  ///////////////////////////////////////////
+    Reset.addEventListener("click", () => {
+    count = 0;
+      DisplayCount.innerText = count;
+    });
+
+    // console.log(DisplayCount, Increment, Reset, Decrement);
+  </script>
+</html>

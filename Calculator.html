@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- ------------------------------- HTML ------------------------- -->
+    <h1>Calculator</h1>
+    <input type="number" id="Num1" placeholder="Your first number" />
+    <input type="number" id="Num2" placeholder="Your Second number" />
+
+    <button id="Add">Add</button>
+    <button id="Sub">Sub</button>
+    <button id="Div">Div</button>
+    <button id="Multiply">Multiply</button>
+    <h2 id="Result"></h2>
+  </body>
+
+  <!-- ----------------------------SCRIPT JS----------------------------------- -->
+  <script>
+    // let Num1 = document.getElementById("Num1").value;
+    // let Num2 = document.getElementById("Num2").value;
+
+    let Add = document.getElementById("Add");
+    let Sub = document.getElementById("Sub");
+    let Div = document.getElementById("Div");
+    let Multiply = document.getElementById("Multiply");
+    let Result = document.getElementById("Result");
+
+    let Answer = 0;
+
+
+    // --------------------------ADD ----------------------------------------
+    Add.addEventListener("click", () => {
+      let Num1 =parseFloat(document.getElementById("Num1").value)
+      let Num2 = parseFloat(document.getElementById("Num2").value)
+      let Answer = Num1 + Num2;
+      Result.textContent = Answer;
+    });
+
+// -------------------------- SUB ----------------------------------------
+  Sub.addEventListener("click", () => {
+      let Num1 =parseFloat(document.getElementById("Num1").value)
+      let Num2 = parseFloat(document.getElementById("Num2").value)
+      let Answer = Num1 - Num2;
+      Result.textContent = Answer;
+    });
+
+
+    // -------------------------- Multiply ----------------------------------------
+ Multiply.addEventListener("click", () => {
+      let Num1 =parseFloat(document.getElementById("Num1").value)
+      let Num2 = parseFloat(document.getElementById("Num2").value)
+      let Answer = Num1 * Num2;
+      Result.textContent = Answer;
+    });
+
+    // --------------------------Div----------------------------------------
+Div.addEventListener("click", () => {
+      let Num1 =parseFloat(document.getElementById("Num1").value)
+      let Num2 = parseFloat(document.getElementById("Num2").value)
+      let Answer = Num1 / Num2;
+      Result.textContent = Answer;
+    });
+
+    // console.log(Num1, Num2);
+  </script>
+</html>

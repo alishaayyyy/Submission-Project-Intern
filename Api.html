@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dynamic Posts</title>
+  <style>
+    /* /////////////////Styling//////////////////////// */
+    :root {
+  --bg: #f7f9fb; 
+  --card: #ffffff;
+  --muted: #4b5563;
+  --accent: linear-gradient(135deg, #4169e1, #0f1e54); 
+  --radius: 12px;
+  --max-width: 800px;
+  --gap: 20px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: #111827;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-width);
+}
+
+
+.posts-container {
+  display: block;
+}
+
+.post-card {
+  background: var(--card);
+  border: 1px solid #e5e7eb;
+  border-left: 6px solid #4169e1; 
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s;
+  margin-bottom: var(--gap);
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(65, 105, 225, 0.15);
+}
+
+/* Header */
+.post-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(65, 105, 225, 0.3);
+}
+
+.meta {
+  flex: 1;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 4px;
+}
+
+.sub {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+
+.body {
+  font-size: 15px;
+  color: #1f2937;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.card-footer {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: #1e40af;
+  transition: all 0.15s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #4169e1, #1e3a8a);
+  color: white;
+  border-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+   /* /////////////////RESPONSIVE//////////////////////// */
+@media (max-width: 480px) {
+  .avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .post-card {
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 15px;
+  }
+
+  .body {
+    font-size: 14px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="posts-container" id="posts-container"></div>
+  </div>
+
+  <script>
+    const FetchPosts = async () => {
+  const posts_container = document.querySelector(".posts-container"); 
+  const data = await fetch("https://jsonplaceholder.typicode.com/posts");
+  const result = await data.json();
+
+  let card_html = ""; 
+  for (let i = 0; i < result.length; i++) {
+    const post = result[i];
+    card_html += `
+      <article class="post-card" aria-labelledby="post-${post.id}-title">
+        <header class="post-head">
+          <div class="avatar">U${post.userId}</div>
+          <div class="meta">
+            <h3 id="post-${post.id}-title" class="title">${post.title}</h3>
+            <div class="sub">
+              <span class="badge">userId: ${post.userId}</span>
+              <span class="badge">postId: ${post.id}</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="body">
+          ${post.body.replace(/\n/g, "<br>")}
+        </div>
+
+        <div class="card-footer">
+          <div class="info">Published: <strong>${new Date().toDateString()}</strong></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" aria-label="View post">View</button>
+            <button class="btn" aria-label="Share post">Share</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  posts_container.innerHTML = card_html;
+};
+
+
+FetchPosts();
+  </script>
+</body>
+</html>
